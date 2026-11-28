@@ -1,0 +1,63 @@
+{
+ "time": "2026-11-28T01:36:34.538+00:00",
+ "identity": {
+  "manufacturer": "KIPRIM",
+  "model": "DC620S",
+  "serial": "SIM00001",
+  "firmware": "V2.3.0",
+  "raw": "KIPRIM,DC620S,SIM00001,FV:V2.3.0"
+ },
+ "output": true,
+ "mode": "cv",
+ "mode_code": 1,
+ "setpoints": {
+  "voltage": 8.3,
+  "current": 1.0
+ },
+ "protection": {
+  "ovp_limit": 9.0,
+  "ocp_limit": 1.5,
+  "ovp_tripped": false,
+  "ocp_tripped": false,
+  "otp_tripped": false
+ },
+ "measured": {
+  "voltage": 8.3,
+  "current": 0.599,
+  "power": 4.969
+ },
+ "energy": {
+  "wh": 0.290632,
+  "ah": 0.035029,
+  "output_on_s": 205.116,
+  "since": "2026-11-28T01:33:08.514+00:00"
+ },
+ "front_panel_lock": null,
+ "link": {
+  "state": "ok",
+  "device": "/dev/kiprim",
+  "last_poll": "2026-11-28T01:36:34.289+00:00",
+  "consecutive_timeouts": 0,
+  "connects": 2,
+  "last_error": "*IDN? failed: no reply to '*IDN?' within 0.5s",
+  "connected_since": "2026-11-28T00:16:16.460+00:00",
+  "age_s": 0.248,
+  "poll_hz": 4.01,
+  "reconnects": 1,
+  "worker_alive": true,
+  "ok": true
+ },
+ "ceilings": {
+  "max_voltage": 15.0,
+  "max_current": 10.0,
+  "ovp_margin": 0.1,
+  "ocp_margin": 0.1
+ },
+ "warnings": [],
+ "daemon": {
+  "version": "0.2.0",
+  "started": "2026-11-16T00:27:18.572+00:00",
+  "output_off_on_exit": false,
+  "writes_enabled": true
+ }
+}

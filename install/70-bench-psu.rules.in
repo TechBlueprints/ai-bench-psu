@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# ai-bench-psu (installed by install.sh)
+#
+# The bench supply: Kiprim DC620S behind a CH340 USB-serial bridge (1a86:7523).
+# CH340s carry no USB serial number, so the supply is identified by the USB
+# port it is plugged into (ID_PATH); the installer fills it in. Gives
+# /dev/kiprim and tells ModemManager to leave the port alone.
+SUBSYSTEM=="tty", ENV{ID_VENDOR_ID}=="1a86", ENV{ID_MODEL_ID}=="7523", ENV{ID_PATH}=="@ID_PATH@", SYMLINK+="kiprim", GROUP="dialout", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+# TEMPer USB thermometers (docs/drivers/temper.md): the data interface of each
+# known USB id, readable by the daemon's user, with a /dev/temperN link (N is
+# the hidraw number). The keyboard interface (00 on these ids) is left alone.
+SUBSYSTEM=="hidraw", SUBSYSTEMS=="usb", IMPORT{builtin}="usb_id"
+SUBSYSTEM=="hidraw", ENV{ID_VENDOR_ID}=="3553", ENV{ID_MODEL_ID}=="a001", ENV{ID_USB_INTERFACE_NUM}=="01", GROUP="bench-psu", MODE="0660", SYMLINK+="temper%n"
+SUBSYSTEM=="hidraw", ENV{ID_VENDOR_ID}=="413d", ENV{ID_MODEL_ID}=="2107", ENV{ID_USB_INTERFACE_NUM}=="01", GROUP="bench-psu", MODE="0660", SYMLINK+="temper%n"
+# 1a86:e025: interface numbering not checked on a real unit yet
+SUBSYSTEM=="hidraw", ENV{ID_VENDOR_ID}=="1a86", ENV{ID_MODEL_ID}=="e025", GROUP="bench-psu", MODE="0660", SYMLINK+="temper%n"

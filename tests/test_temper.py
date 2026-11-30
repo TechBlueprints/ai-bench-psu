@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """The TEMPer driver against the published report layouts, a fake sysfs tree and a
-fake hidraw port. The samples here are written by hand from the layouts; a capture
-from a real stick replaces them as the fixture once one is in hand."""
+fake hidraw port. ``REAL_*`` is a capture from our TEMPer2 (3553:a001, firmware
+TEMPer2_V4.1, 2026-11-30, probe in room air); the other samples are written by
+hand from the published layouts."""
 import os
 import struct
 
@@ -29,7 +30,22 @@ def m12_reply(internal, probe) -> bytes:
     return b"\x80\x80" + be(internal, 256) + be(probe, 256) + b"\x00\x00"
 
 
+# What our stick answered on 2026-11-30, report by report.
+REAL_FIRMWARE = bytes.fromhex("54454d506572325f" "56342e3100000000")  # "TEMPer2_" "V4.1"
+REAL_READING = bytes.fromhex("808009344e200000" "800108ca4e200000")
+
+
 # ---- decoding --------------------------------------------------------------------
+def test_real_v41_capture():
+    fw = temper.firmware_name(REAL_FIRMWARE)
+    assert fw == "TEMPer2_V4.1"
+    lay = layout_for(fw)
+    assert lay.scale == 100.0 and lay.length == 16
+    assert decode(lay, REAL_READING) == {"internal": 23.56, "probe": 22.5}
+    assert REAL_READING == v3_reply(23.56, 22.5)  # the same shape as the V3.x layout
+
+
+
 @pytest.mark.parametrize("fw", ["TEMPer2_V3.7", "TEMPer2_V3.9"])
 def test_v3_layout(fw):
     lay = layout_for(fw + "  ")
@@ -141,6 +157,16 @@ def test_finds_the_data_interface_and_reads(tmp_path):
     assert port.writes == [temper.FIRMWARE_QUERY, temper.READ_QUERY]
     d.close()
     assert port.closed
+
+
+def test_real_v41_stick_end_to_end(tmp_path):
+    port = FakePort(REAL_FIRMWARE, REAL_READING)
+    d, _, opened = driver(tmp_path, port=port)
+    d.open()
+    assert opened == ["/dev/hidraw1"]
+    ident = d.identify()
+    assert ident.firmware == "TEMPer2_V4.1" and ident.model == "TEMPer2"
+    assert d.read() == {"internal": 23.56, "probe": 22.5}
 
 
 def test_firmware_query_is_retried_until_both_reports_come(tmp_path):

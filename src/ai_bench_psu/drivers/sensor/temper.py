@@ -3,7 +3,8 @@
 
 Written from the protocol as the open-source TEMPer readers document it (see
 ``docs/drivers/temper.md`` for the references); no code was taken from them.
-The facts used:
+A ``TEMPer2_V4.1`` stick has been read on real hardware; the other layouts are
+from the references. The facts used:
 
 * The sticks enumerate as USB HID, with a keyboard interface and a vendor
   data interface. Known ids: ``3553:a001``, ``413d:2107``, ``1a86:e025``.
@@ -49,6 +50,9 @@ class Layout:
 LAYOUTS = (
     Layout("TEMPer2_V3.7", 100.0, {"internal": 2, "probe": 10}, 16),
     Layout("TEMPer2_V3.9", 100.0, {"internal": 2, "probe": 10}, 16),
+    # Read from a real stick (3553:a001, 2026-11-30): two 8-byte reports,
+    # 80 80 <internal> 4e 20 00 00 and 80 01 <probe> 4e 20 00 00, in hundredths.
+    Layout("TEMPer2_V4.1", 100.0, {"internal": 2, "probe": 10}, 16),
     Layout("TEMPer2_M12_V1.3", 256.0, {"internal": 2, "probe": 4}, 8),
 )
 CHANNELS = ("internal", "probe")

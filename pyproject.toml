@@ -1,6 +1,6 @@
 [project]
 name = "ai-bench-psu"
-version = "0.4.0"
+version = "0.4.1"
 description = "A daemon with an HTTP API and an MCP endpoint, a CLI and a live display for a bench power supply and its temperature sensors, through configured drivers"
 readme = "README.md"
 license = "Apache-2.0"

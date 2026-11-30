@@ -50,8 +50,8 @@ the hardware this software works with.
   liability is disclaimed to the fullest extent permitted by law.
 - **Tested on one supply.** A Kiprim DC620S, firmware V2.3.0. Other firmware and other models in
   the family may answer differently; run `benchctl probe` first.
-- **The TEMPer driver is written from the published protocol** and has not yet been checked
-  against a stick of our own; see [docs/drivers/temper.md](docs/drivers/temper.md).
+- **The TEMPer driver is tested on one stick**, a TEMPer2 with firmware `TEMPer2_V4.1`. Its other
+  layouts come from the published protocol; see [docs/drivers/temper.md](docs/drivers/temper.md).
 - **Assume write access is dangerous.** Anyone or anything holding the token (including an AI
   agent connected over MCP) can switch the output on and change the setpoints within the host
   ceilings.
@@ -313,7 +313,7 @@ daemon has read the present values (queries) but sent no setter.
            "reconnects": 0, "worker_alive": true, "…": "…"},
   "ceilings": {"max_voltage": 15.0, "max_current": 10.0, "ovp_margin": 0.1, "ocp_margin": 0.1},
   "warnings": [],
-  "daemon": {"version": "0.4.0", "started": "…", "output_off_on_exit": false, "writes_enabled": true,
+  "daemon": {"version": "0.4.1", "started": "…", "output_off_on_exit": false, "writes_enabled": true,
              "driver": "owon-scpi"},
   "temperatures": {"pack": {"celsius": 24.3, "last_celsius": 24.3, "sensor": "temper", "channel": "probe",
                             "age_s": 0.4, "ok": true},
